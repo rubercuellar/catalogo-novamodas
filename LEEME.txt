@@ -1,0 +1,10 @@
+CATÁLOGO NOVAMODAS — cómo publicarlo en Cloudflare Pages
+
+1. Entra a dash.cloudflare.com > Workers y Pages > Crear > Pages > "Subir recursos" (Direct Upload).
+2. Ponle un nombre al proyecto (por ejemplo "novamodas-catalogo") y sube esta carpeta (o el .zip descomprimido).
+3. Cloudflare te da un enlace público tipo https://novamodas-catalogo.pages.dev
+4. Para usar catalogo.novamodas.com: en el proyecto > Dominios personalizados > agrega el subdominio.
+5. En Wix: Menú > agregar enlace "Catálogo" apuntando a esa dirección, o incrusta la página con "Insertar sitio".
+
+Para actualizar precios o productos: exporta de nuevo el CSV desde Wix y avísame, o edita products.json.
+El número de WhatsApp está al inicio de app.js (variable WHATSAPP).

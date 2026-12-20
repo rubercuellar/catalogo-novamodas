@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo Novamodas</title>
+<meta name="description" content="Catálogo en línea de Novamodas: ropa Hollister y American Eagle, y zapatillas Adidas, Nike, Asics y Brooks. Filtra por talla, marca y precio, y pide por WhatsApp.">
+<meta property="og:title" content="Catálogo Novamodas">
+<meta property="og:description" content="Ropa y zapatillas con ofertas. Elige tu talla y pide por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="./" aria-label="Catálogo Novamodas">Novamodas<span>catálogo</span></a>
+    <input type="search" id="q" placeholder="Buscar: top, minifalda, Nike, baby tee…" aria-label="Buscar productos">
+    <a class="store" href="https://www.novamodas.com" target="_blank" rel="noopener">Ir a la tienda</a>
+    <button class="cartbtn" id="cartbtn" type="button" aria-label="Abrir mi pedido">Mi pedido <b id="cartn">0</b></button>
+  </div>
+</header>
+
+<section class="filters">
+  <div class="wrap">
+    <div class="row" id="genders" role="group" aria-label="Para quién"></div>
+    <div class="chips" id="cats" role="group" aria-label="Categorías"></div>
+    <div class="row ctrls">
+      <label>Marca <select id="brand"></select></label>
+      <label>Talla <select id="size"></select></label>
+      <label>Ordenar
+        <select id="sort">
+          <option value="rec">Recomendados</option>
+          <option value="asc">Precio: menor a mayor</option>
+          <option value="desc">Precio: mayor a menor</option>
+          <option value="disc">Mayor descuento</option>
+          <option value="az">Nombre A–Z</option>
+        </select>
+      </label>
+      <label class="range">Precio hasta <input type="range" id="max" step="10"><b id="maxv"></b></label>
+      <label class="check"><input type="checkbox" id="stock"> Solo disponibles</label>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="meta"><span id="count"></span><button id="reset" type="button">Limpiar filtros</button></div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+</main>
+
+<footer class="wrap foot">
+  <p>Precios en bolivianos (Bs). Las tallas y el stock se actualizan al confirmar tu pedido por WhatsApp.</p>
+  <p><a href="https://www.novamodas.com" target="_blank" rel="noopener">novamodas.com</a></p>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+    <button class="close" id="mclose" type="button" aria-label="Cerrar">×</button>
+    <div class="gal">
+      <div class="big"><img id="mbig" alt=""></div>
+      <div class="thumbs" id="mthumbs"></div>
+    </div>
+    <div class="info">
+      <p class="brand" id="mbrand"></p>
+      <h2 id="mtitle"></h2>
+      <p class="prices" id="mprices"></p>
+      <div id="mopts"></div>
+      <p class="err" id="merr" role="alert" hidden></p>
+      <div class="actions">
+        <button class="primary" id="madd" type="button">Agregar a mi pedido</button>
+        <a class="wa" id="mwa" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        <a class="ghost" id="mstore" target="_blank" rel="noopener">Ver en la tienda</a>
+        <button class="ghost" id="mshare" type="button">Copiar enlace</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<aside class="drawer" id="drawer" hidden>
+  <div class="dpanel" role="dialog" aria-modal="true" aria-labelledby="dtitle">
+    <div class="dhead"><h2 id="dtitle">Mi pedido</h2><button class="close" id="dclose" type="button" aria-label="Cerrar">×</button></div>
+    <ul id="dlist"></ul>
+    <p class="empty" id="dempty">Todavía no agregaste nada. Elige un producto y toca “Agregar a mi pedido”.</p>
+    <div class="dfoot">
+      <p class="total">Total <b id="dtotal">Bs 0</b></p>
+      <a class="wa big-wa" id="dsend" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+      <button class="ghost" id="dclear" type="button">Vaciar pedido</button>
+    </div>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
