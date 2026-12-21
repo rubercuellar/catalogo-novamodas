@@ -26,7 +26,7 @@ function toast(t){var e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(t
 function sizeSort(a,b){var i=SIZE_ORDER.indexOf(a),j=SIZE_ORDER.indexOf(b);if(i>-1&&j>-1)return i-j;if(i>-1)return -1;if(j>-1)return 1;return a.localeCompare(b,"es",{numeric:true})}
 function hasSize(p,s){return p.variants.some(function(v){return v.size===s&&v.stock})}
 
-fetch("products.json").then(function(r){return r.json()}).then(function(d){
+fetch("products.json?v=20261221").then(function(r){return r.json()}).then(function(d){
   P=d;P.forEach(function(p){applyPromo(p);byId[p.id]=p});init();
 }).catch(function(){$("grid").innerHTML='<p class="nores">No se pudo cargar el catálogo. Recarga la página.</p>'});
 
