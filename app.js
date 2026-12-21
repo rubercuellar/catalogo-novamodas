@@ -110,7 +110,8 @@ function card(p){
     (b?'<img class="b" src="'+img(b,500,625)+'" data-f="'+b+'" alt="" loading="lazy">':"")+
     (p.pct?'<span class="badge">-'+p.pct+'%</span>':"")+(p.ribbon?'<span class="rib">'+esc(p.ribbon)+'</span>':"")+'</div>'+
     '<div class="body"><p class="brand">'+esc(p.brand)+'</p><h3>'+esc(p.name)+'</h3>'+sz+
-    '<p class="prices"><strong>'+bs(p.price)+'</strong>'+(p.was?'<s>'+bs(p.was)+'</s>':"")+'</p></div></article>';
+    '<p class="prices"><strong>'+bs(p.price)+'</strong>'+(p.was?'<s>'+bs(p.was)+'</s>':"")+'</p>'+
+    (promoOn(p)?'<p class="extra">Prenda adicional: <b>'+bs(extraPrice(p))+'</b></p>':"")+'</div></article>';
 }
 
 // ---- ficha de producto ----
@@ -126,7 +127,7 @@ function showP(p){
   $("mbrand").textContent=p.brand;$("mtitle").textContent=p.name;
   $("mprices").innerHTML='<strong>'+bs(p.price)+'</strong>'+(p.was?' <s>'+bs(p.was)+'</s> <span class="badge" style="position:static;margin-left:6px">-'+p.pct+'%</span>':"");
   $("mstore").href=p.url||STORE;
-  $("mpromo").textContent=promoOn(p)?"Llévate otra prenda y paga "+Math.round(EXTRA_OFF*100)+"% menos en cada prenda adicional.":"";
+  $("mpromo").textContent=promoOn(p)?"Si la llevas como prenda adicional: "+bs(extraPrice(p))+" ("+Math.round(EXTRA_OFF*100)+"% menos).":"";
   drawGallery();drawOpts();
   $("modal").hidden=false;document.body.style.overflow="hidden";
   document.title=p.name+" · Catálogo Novamodas";
@@ -166,6 +167,7 @@ function addCur(){
 // ---- pedido ----
 function wa(text){return "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(text)}
 function promoOn(p){return NO_PROMO.indexOf(p.cat)<0}
+function extraPrice(p){return p.price-Math.round(p.price*EXTRA_OFF)}
 function pricing(){
   var units=[],res=cart.map(function(){return {full:0,paid:0,extra:0}});
   cart.forEach(function(it,k){var p=byId[it.id];for(var i=0;i<it.qty;i++){units.push({k:k,p:p.price,e:promoOn(p)});res[k].full+=p.price;res[k].paid+=p.price}});
