@@ -3,7 +3,7 @@
 // ---- Ajustes del dueño ----
 var WHATSAPP="59173103033";           // número con código de país, sin + ni espacios
 var STORE="https://www.novamodas.com";
-var EXTRA_OFF=0.20;                   // descuento extra sobre el precio de la tienda (0.20 = 20%)
+var EXTRA_OFF=0;                      // descuento extra sobre el precio de la tienda (0.20 = 20%)
 var NO_PROMO=["Zapatillas"];          // categorías que no entran en la promoción
 // ---------------------------
 var $=function(id){return document.getElementById(id)};
@@ -26,7 +26,7 @@ function toast(t){var e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(t
 function sizeSort(a,b){var i=SIZE_ORDER.indexOf(a),j=SIZE_ORDER.indexOf(b);if(i>-1&&j>-1)return i-j;if(i>-1)return -1;if(j>-1)return 1;return a.localeCompare(b,"es",{numeric:true})}
 function hasSize(p,s){return p.variants.some(function(v){return v.size===s&&v.stock})}
 
-fetch("products.json?v=20261221").then(function(r){return r.json()}).then(function(d){
+fetch("products.json?v=20261222").then(function(r){return r.json()}).then(function(d){
   P=d;P.forEach(function(p){applyPromo(p);byId[p.id]=p});init();
 }).catch(function(){$("grid").innerHTML='<p class="nores">No se pudo cargar el catálogo. Recarga la página.</p>'});
 
@@ -38,7 +38,7 @@ function init(){
   $("brand").innerHTML=brands.map(function(b){return '<option value="'+esc(b)+'">'+(b==="Todas"?"Todas":esc(b))+'</option>'}).join("");
   var sizes=uniq([].concat.apply([],P.map(function(p){return p.sizes}))).sort(sizeSort);
   $("size").innerHTML=['<option value="Todas">Todas</option>'].concat(sizes.map(function(s){return '<option value="'+esc(s)+'">'+esc(s)+'</option>'})).join("");
-  $("promo").innerHTML="<b>"+Math.round(EXTRA_OFF*100)+"% de descuento extra en todas las prendas.</b> El precio que ves ya lo incluye. No aplica a zapatillas.";
+  $("promo").hidden=true;
   drawGenders();drawCats();render();drawCart();route();
   $("q").addEventListener("input",function(e){st.q=e.target.value;render()});
   $("brand").addEventListener("change",function(e){st.brand=e.target.value;render()});
@@ -111,7 +111,7 @@ function card(p){
     (p.pct?'<span class="badge">-'+p.pct+'%</span>':"")+(p.ribbon?'<span class="rib">'+esc(p.ribbon)+'</span>':"")+'</div>'+
     '<div class="body"><p class="brand">'+esc(p.brand)+'</p><h3>'+esc(p.name)+'</h3>'+sz+
     '<p class="prices"><strong>'+bs(p.price)+'</strong>'+(p.was?'<s>'+bs(p.was)+'</s>':"")+'</p>'+
-    (promoOn(p)?'<p class="extra">Incluye '+Math.round(EXTRA_OFF*100)+'% extra</p>':"")+'</div></article>';
+    ""+'</div></article>';
 }
 
 // ---- ficha de producto ----
@@ -127,7 +127,7 @@ function showP(p){
   $("mbrand").textContent=p.brand;$("mtitle").textContent=p.name;
   $("mprices").innerHTML='<strong>'+bs(p.price)+'</strong>'+(p.was?' <s>'+bs(p.was)+'</s> <span class="badge" style="position:static;margin-left:6px">-'+p.pct+'%</span>':"");
   $("mstore").href=p.url||STORE;
-  $("mpromo").textContent=promoOn(p)?"Incluye "+Math.round(EXTRA_OFF*100)+"% de descuento extra sobre el precio de la tienda ("+bs(p.base)+").":"";
+  $("mpromo").textContent="";
   drawGallery();drawOpts();
   $("modal").hidden=false;document.body.style.overflow="hidden";
   document.title=p.name+" · Catálogo Novamodas";
@@ -169,9 +169,9 @@ function wa(text){return "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(t
 function promoOn(p){return NO_PROMO.indexOf(p.cat)<0}
 function applyPromo(p){
   p.base=p.price;
-  if(promoOn(p)){p.price=p.base-Math.round(p.base*EXTRA_OFF)}
+  if(EXTRA_OFF&&promoOn(p)){p.price=p.base-Math.round(p.base*EXTRA_OFF)}
   var ref=p.was||p.base;p.pct=ref>p.price?Math.round((1-p.price/ref)*100):0;
-  if(!p.was&&promoOn(p))p.was=p.base;
+  
 }
 function pricing(){
   var units=[],res=cart.map(function(){return {full:0,paid:0,extra:0}});
